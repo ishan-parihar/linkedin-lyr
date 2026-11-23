@@ -1,8 +1,6 @@
 """Tests for CLI startup behavior and transport selection."""
 
 import importlib.metadata
-import json
-import logging
 from typing import Literal
 from unittest.mock import AsyncMock, MagicMock
 

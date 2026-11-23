@@ -1,0 +1,82 @@
+linkedin-lyr
+Copyright 2025-2026 Daniel Sticker
+Copyright 2026 Ishan Parihar
+
+Licensed under the Apache License, Version 2.0.
+
+--------------------------------------------------------------------------------
+UPSTREAM
+--------------------------------------------------------------------------------
+
+This product is a derivative of:
+
+  mcp-server-linkedin
+  https://github.com/stickerdaniel/linkedin-mcp-server
+  Copyright 2025-2026 Daniel Sticker
+  Licensed under the Apache License, Version 2.0.
+
+The fork relationship is recorded by GitHub and is not hidden. If this
+repository is ever detached from its fork, this file is the attribution that
+survives the detach.
+
+--------------------------------------------------------------------------------
+CHANGES MADE IN THIS FORK
+--------------------------------------------------------------------------------
+
+Per Apache 2.0 §4(b), the modifications are stated here rather than left to be
+inferred from history.
+
+1. AXI-compliant CLI surface (`--transport`, `--tool-info`, `--list-tools`,
+   TOON output). The upstream server is MCP-only; this fork adds a shell surface
+   for agent use.
+
+2. Obscura browser backend (`linkedin_mcp_server/core/obscura_*`), alongside
+   upstream's BrowseFleet backend. The backend is selected by
+   `LINKEDIN_BROWSER_BACKEND`, defaulting to `obscura`.
+
+3. A package-aware updater (`feat(cli): add package-aware updater`) that refuses
+   unsafe pip sources with a truthful result field rather than silently
+   substituting an index.
+
+4. Repository rename: `linkedin-cli` / `mcp-server-linkedin` -> `linkedin-lyr`,
+   and the package name with it. The upstream project's PyPI name
+   (`mcp-server-linkedin`) is not used by this fork.
+
+5. `genome` vendoring: the project-genome CLI is vendored as a subdirectory and
+   its version is pinned in the commit history.
+
+No change is made to the Apache-licensed upstream code's own copyright notices
+in-file. Where a file carries an upstream copyright header, that header is
+retained.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------------
+
+This product includes @modelcontextprotocol/ext-apps 2.0.4
+(https://github.com/modelcontextprotocol/ext-apps), the MCP Apps SDK, as
+linkedin_mcp_server/login_app/ext-apps-app-with-deps-2.0.4.js, unmodified.
+Its license, which covers parts under the MIT License and parts under the
+Apache License, Version 2.0, is in
+linkedin_mcp_server/login_app/EXT_APPS_LICENSE.
+
+That file also bundles zod 4.6.6 (https://github.com/colinhacks/zod),
+Copyright (c) 2025 Colin McDonnell, licensed under the MIT License, whose
+copyright and permission notice is in
+linkedin_mcp_server/login_app/ZOD_LICENSE.
+
+--------------------------------------------------------------------------------
+MEASURED DIVERGENCE (2026-11-23)
+--------------------------------------------------------------------------------
+
+For a reader deciding how much of this tree is upstream:
+
+  commits by Daniel Sticker (upstream)   904
+  commits by Ishan Parihar                 129
+  commits by bots (github-actions, renovate) 124
+  tracked files                            230
+  Python LOC                            54,262
+
+The divergence is concentrated in the CLI surface, the Obscura backend and the
+updater, not spread evenly across the tree. A reader auditing a specific
+subsystem should read that subsystem's own history rather than these totals.

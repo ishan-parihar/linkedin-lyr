@@ -660,6 +660,12 @@ def load_from_args(config: AppConfig) -> AppConfig:
         help="Create installable agent skill for Claude Code",
     )
 
+    parser.add_argument(
+        "--donate",
+        action="store_true",
+        help="Show support / donation links and exit",
+    )
+
     auto_import_group = parser.add_mutually_exclusive_group()
     auto_import_group.add_argument(
         "--auto-import",
@@ -840,6 +846,9 @@ def load_from_args(config: AppConfig) -> AppConfig:
 
     if args.install_skill:
         config.server.install_skill = True
+
+    if args.donate:
+        config.server.donate = True
 
     if args.auto_import is not None:
         config.browser.auto_import_from_browser = args.auto_import

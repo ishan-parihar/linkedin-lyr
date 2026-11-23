@@ -736,12 +736,14 @@ This shows LinkedIn session state on every agent session start.
 
 def main() -> None:
     """Main application entry point."""
+    raw_args = sys.argv[1:]
     if raw_args and raw_args[0] in {"update", "upgrade"}:
         from linkedin_mcp_server.updater import run_update
 
         raise SystemExit(
             run_update(raw_args[1:], application="linkedin-lyr", package="linkedin-lyr")
         )
+
     config = get_config()
 
     # Configure logging
@@ -761,6 +763,12 @@ def main() -> None:
 
     if config.server.install_hook:
         install_session_hook_and_exit()
+
+    if config.server.donate:
+        print("Star the repo  : https://github.com/ishan-parihar/linkedin-lyr")
+        print("GitHub Sponsors: https://github.com/sponsors/ishan-parihar")
+        print("Razorpay (UPI) : https://rzp.io/rzp/ishan-parihar")
+        sys.exit(0)
 
     if config.server.install_skill:
         install_agent_skill_and_exit()

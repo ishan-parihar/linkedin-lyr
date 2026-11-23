@@ -396,6 +396,7 @@ class ServerConfig:
     tool_info: str | None = None  # Show detailed info for a specific tool and exit
     install_hook: bool = False  # Install session hooks for ambient context
     install_skill: bool = False  # Create installable agent skill
+    donate: bool = False  # Show donation links and exit
 
     def validate(self) -> None:
         """Validate server configuration values."""

@@ -5,22 +5,18 @@ Provides improved cookie management, session persistence, and optimization
 specifically designed for Obscura's lightweight architecture.
 """
 
-import asyncio
 import json
 import logging
 import time
 from pathlib import Path
 from typing import Any, Optional
-import hashlib
 from collections import defaultdict
 
 from linkedin_mcp_server.cookie_import import (
     auto_extract_cookies,
-    extract_cookies_from_browser,
 )
 from linkedin_mcp_server.core.obscura_error_handling import (
     ObscuraCookieError,
-    handle_obscura_error,
 )
 
 logger = logging.getLogger(__name__)

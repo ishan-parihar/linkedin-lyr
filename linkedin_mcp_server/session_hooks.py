@@ -7,7 +7,6 @@ context at startup, following AXI standards for ambient context.
 
 import json
 import logging
-import os
 import sys
 from pathlib import Path
 from typing import Any

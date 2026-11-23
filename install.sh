@@ -1,11 +1,10 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # LinkedIn MCP Server - AXI-Compliant CLI Install Script
 # This script installs the linkedin-lyr with Obscura backend and AXI compliance
 # Usage: curl -sSL https://raw.githubusercontent.com/ishan-parihar/linkedin-lyr/main/install.sh | bash
 
-set -e
-
-# Colors for output
+set -euo pipefail
+IFS=$'\n\t'
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -138,10 +137,12 @@ if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
         SHELL_RC="$HOME/.profile"
     fi
     
-    echo "" >> "$SHELL_RC"
-    echo "# LinkedIn MCP Server" >> "$SHELL_RC"
-    echo "export PATH=\"\$HOME/.local/bin:\$PATH\"" >> "$SHELL_RC"
-    
+    if ! grep -qs 'HOME/.local/bin' "$SHELL_RC"; then
+        echo "" >> "$SHELL_RC"
+        echo "# LinkedIn MCP Server" >> "$SHELL_RC"
+        echo "export PATH=\"\$HOME/.local/bin:\$PATH\"" >> "$SHELL_RC"
+        echo ">>> generated: $SHELL_RC (PATH export) <<<"
+    fi
     success "Added to $SHELL_RC. Please run: source $SHELL_RC"
 fi
 
@@ -186,6 +187,7 @@ echo "  2. Import cookies: linkedin-lyr import [browser]"
 echo "  3. Start MCP server: linkedin-lyr mcp"
 echo ""
 info "For more commands: linkedin-lyr --help"
+info "Update the CLI: linkedin-lyr update --check && linkedin-lyr update"
 info "Documentation: https://github.com/ishan-parihar/linkedin-lyr"
 echo ""
 info "AI agent skills are now available in ~/.agents/skills/"
@@ -201,3 +203,15 @@ if [ ! -f "$LINKEDIN_MCP_DIR/cookies.json" ]; then
 fi
 
 success "Installation complete!"
+
+print_cta() {
+  [ "${SKIP_CTA:-0}" = "1" ] && return 0
+  printf '\n%s\n' "──────────────────────────────────────────────────────"
+  printf ' ⭐  Found linkedin-lyr useful? Star it:  https://github.com/ishan-parihar/linkedin-lyr\n'
+  printf ' 💜  Support development:\n'
+  printf '     GitHub Sponsors : https://github.com/sponsors/ishan-parihar\n'
+  printf '     Razorpay (UPI)  : https://rzp.io/rzp/ishan-parihar\n'
+  printf '     Or run `linkedin-lyr donate` anytime.\n'
+  printf '%s\n' "──────────────────────────────────────────────────────"
+}
+print_cta

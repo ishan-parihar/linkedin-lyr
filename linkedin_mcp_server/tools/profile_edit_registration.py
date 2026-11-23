@@ -12,10 +12,6 @@ from fastmcp import Context, FastMCP
 from pydantic import Field
 
 from linkedin_mcp_server.config.schema import DEFAULT_TOOL_TIMEOUT_SECONDS
-from linkedin_mcp_server.core.exceptions import (
-    AuthenticationError,
-    LinkedInScraperException,
-)
 from linkedin_mcp_server.error_handler import raise_tool_error
 from linkedin_mcp_server.tools import profile_edit as pe
 

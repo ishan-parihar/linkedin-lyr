@@ -12,7 +12,6 @@ import sys
 import json
 import logging
 import os
-from pathlib import Path
 
 # Set up basic logging BEFORE any other imports
 logging.basicConfig(level=logging.ERROR)

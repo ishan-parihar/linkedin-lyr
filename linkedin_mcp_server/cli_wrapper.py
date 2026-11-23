@@ -1,7 +1,7 @@
 """CLI wrapper that handles tool interception before delegating to the module."""
 
-import sys
 import os
+import sys
 
 
 def main() -> None:
@@ -12,6 +12,7 @@ def main() -> None:
         raise SystemExit(
             run_update(sys.argv[2:], application="linkedin-lyr", package="linkedin-lyr")
         )
+
     # Source BrowseFleet/Obscura env files BEFORE any backend decision.
     # Without this, LINKEDIN_BROWSER_BACKEND=browsefleet in ~/.linkedin-lyr/bf.env
     # is invisible to should_use_browsefleet() in direct-tool mode, and every

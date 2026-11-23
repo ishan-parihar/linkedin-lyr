@@ -7,7 +7,6 @@ Playwright has been completely removed.
 
 import os
 import logging
-from typing import Literal
 
 logger = logging.getLogger(__name__)
 

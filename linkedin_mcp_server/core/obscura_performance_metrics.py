@@ -5,14 +5,12 @@ Provides comprehensive performance tracking and alerting to ensure
 Obscura backend performance meets expectations and enables proactive issue detection.
 """
 
-import asyncio
 import logging
 import time
-from typing import Any, Dict, List, Optional, Callable
+from typing import Any, Dict, List, Optional
 from collections import deque
 import statistics
 
-from linkedin_mcp_server.core.obscura_monitoring import get_metrics_collector
 
 logger = logging.getLogger(__name__)
 
@@ -151,7 +149,7 @@ class PerformanceTracker:
             current_avg = stats["avg_latency"]
             
             if current_avg > baseline * (1 + threshold):
-                regression = f"{operation} latency degraded by {((current_avg - baseline) / baseline) * 100:.1f}% (baseline: {baseline:.3fs, current: {current_avg:.3fs})"
+                regression = f"{operation} latency degraded by {((current_avg - baseline) / baseline) * 100:.1f}% (baseline: {baseline:.3f}s, current: {current_avg:.3f}s)"
                 regressions.append(regression)
                 logger.warning("Performance regression detected: %s", regression)
         

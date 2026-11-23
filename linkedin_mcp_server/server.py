@@ -5,7 +5,6 @@ Creates and configures the MCP server with comprehensive LinkedIn tool suite inc
 person profiles, company data, job information, and session management capabilities.
 """
 
-import asyncio
 import logging
 from typing import Any, AsyncIterator
 

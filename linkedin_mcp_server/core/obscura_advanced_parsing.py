@@ -7,7 +7,7 @@ dynamic content and complex data structures that static HTML parsing cannot hand
 
 import logging
 import json
-from typing import Any, Optional, Dict, List
+from typing import Any, Dict, List
 import re
 
 from linkedin_mcp_server.core.feature_flags import is_obscura_advanced_feature_enabled

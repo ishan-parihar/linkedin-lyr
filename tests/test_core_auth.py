@@ -4,13 +4,11 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from linkedin_mcp_server.core.exceptions import AuthenticationError
 from linkedin_mcp_server.core.auth import (
     detect_auth_barrier,
     detect_auth_barrier_quick,
     is_logged_in,
     resolve_remember_me_prompt,
-    wait_for_manual_login,
 )
 
 

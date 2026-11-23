@@ -28,7 +28,7 @@ def test_tool_call_appends_jsonl(ledger):
     )
     lines = ledger.read_text().splitlines()
     assert len(lines) == 2
-    first, second = (json.loads(l) for l in lines)
+    first, second = (json.loads(line) for line in lines)
     assert first["event"] == "tool_call"
     assert first["tool"] == "get_inbox"
     assert first["ok"] is True
@@ -58,7 +58,6 @@ def test_ledger_never_raises_on_unwritable_path(monkeypatch, tmp_path):
 
 
 def test_ledger_permissions_are_600(ledger):
-    import os
 
     auth_audit.log_tool_call("get_inbox", ok=True, duration_s=0.1)
     assert ledger.exists()

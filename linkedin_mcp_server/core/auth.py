@@ -1,12 +1,8 @@
 """Authentication functions for LinkedIn (Obscura-compatible)."""
 
-import asyncio
 import logging
-import re
-from urllib.parse import urlparse
 from typing import Any
 
-from .exceptions import AuthenticationError
 
 logger = logging.getLogger(__name__)
 

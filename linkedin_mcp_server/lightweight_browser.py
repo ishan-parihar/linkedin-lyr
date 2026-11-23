@@ -10,14 +10,12 @@ from __future__ import annotations
 import json
 import logging
 import subprocess
-import tempfile
 from pathlib import Path
 from typing import Literal
 
 from linkedin_mcp_server.cookie_import import (
     auto_extract_cookies,
     extract_cookies_from_browser,
-    find_browser_cookie_db,
 )
 
 logger = logging.getLogger(__name__)
@@ -130,7 +128,7 @@ class LightweightBrowserManager:
             process.terminate()
             try:
                 process.wait(timeout=5)
-            except:
+            except Exception:  # noqa: E722  # kill fallback: any wait failure means force-kill
                 process.kill()
         self.active_processes.clear()
 
@@ -177,18 +175,18 @@ class LightweightContentFetcher:
             raise Exception(f"Lightpanda fetch failed: {result.stderr}")
 
     def fetch_with_storage(self, browser: str, url: str) -> str:
-        """Fetch using browser storage with cookie persistence."""
-        with tempfile.TemporaryDirectory() as temp_dir:
-            storage_path = Path(temp_dir)
+        """Fetch using browser storage with cookie persistence.
 
-            # Try to use storage for cookie persistence
-            # This is more complex and may require manual cookie setting
-            if browser == "obscura":
-                return self.fetch_with_obscura(url)
-            elif browser == "lightpanda":
-                return self.fetch_with_lightpanda(url)
-            else:
-                raise ValueError(f"Unknown browser: {browser}")
+        Cookie persistence for this path still needs manual storage setup;
+        until then it dispatches to the same backends as the plain fetch.
+        """
+        # TODO(#storage): wire the temp storage dir into obscura/lightpanda
+        # once either backend accepts an explicit profile directory.
+        if browser == "obscura":
+            return self.fetch_with_obscura(url)
+        if browser == "lightpanda":
+            return self.fetch_with_lightpanda(url)
+        raise ValueError(f"Unknown browser: {browser}")
 
     def fetch_with_fallback(self, url: str) -> str:
         """Try multiple methods to fetch content."""

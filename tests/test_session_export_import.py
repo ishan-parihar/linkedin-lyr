@@ -60,7 +60,7 @@ def test_export_writes_single_wrap_and_probes(
         probes.append(cookies)
         return "alive"
 
-    manager = _patch_export_deps(monkeypatch, config, {"li_at": "abc", "JSESSIONID": "x"})
+    _manager = _patch_export_deps(monkeypatch, config, {"li_at": "abc", "JSESSIONID": "x"})
     monkeypatch.setattr("linkedin_mcp_server.voyager_auth.probe_session", _probe)
 
     with pytest.raises(SystemExit) as exc:
@@ -83,7 +83,7 @@ def test_export_refuses_dead_session(monkeypatch, tmp_path):
     config = AppConfig()
     config.server.export_session = str(tmp_path / "portable.json")
 
-    manager = _patch_export_deps(monkeypatch, config, {"li_at": "abc"})
+    _manager = _patch_export_deps(monkeypatch, config, {"li_at": "abc"})
     monkeypatch.setattr(
         "linkedin_mcp_server.voyager_auth.probe_session", lambda cookies: "dead"
     )

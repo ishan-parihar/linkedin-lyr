@@ -5,7 +5,6 @@ Provides detailed monitoring, metrics collection, and logging for
 Obscura backend operations to ensure observability and debugging capabilities.
 """
 
-import asyncio
 import logging
 import time
 from pathlib import Path

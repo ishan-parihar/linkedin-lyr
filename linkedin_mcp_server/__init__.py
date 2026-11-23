@@ -58,7 +58,7 @@ if _pp:
         _os.environ.pop("PYTHONPATH", None)
 del _foreign_site_packages
 
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import PackageNotFoundError, version  # noqa: E402  # after the site-packages bootstrap below
 
 try:
     __version__ = version("linkedin-lyr")

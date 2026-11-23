@@ -18,6 +18,14 @@
 
 ---
 
+> **Attribution — this is a fork.** `linkedin-lyr` is a derivative of
+> [`stickerdaniel/linkedin-mcp-server`](https://github.com/stickerdaniel/linkedin-mcp-server)
+> (Apache License 2.0, Copyright 2025-2026 Daniel Sticker). Upstream carries most of
+> this repository: 904 commits upstream against 129 here, measured 2026-11-23. The
+> modifications are listed individually in [NOTICE](NOTICE) — an AXI-compliant CLI
+> surface, an `obscura` browser backend alongside upstream's, and a package-aware
+> updater. [LICENSE](LICENSE) is Apache 2.0 and carries both copyrights.
+
 ## What It Does
 
 This MCP server and CLI lets AI assistants read LinkedIn data through your own logged-in browser session. Import cookies from your browser, configure the MCP server, and give Claude access to:

@@ -21,15 +21,6 @@ from linkedin_mcp_server.common_utils import (
 )
 from linkedin_mcp_server.cookie_import import (
     auto_extract_cookies,
-    extract_cookies_from_browser,
-)
-from linkedin_mcp_server.core.obscura_error_handling import (
-    handle_obscura_error,
-    log_obscura_operation,
-    log_obscura_performance,
-    ObscuraError,
-    ObscuraTimeoutError,
-    ObscuraFetchError,
 )
 from linkedin_mcp_server.core.obscura_binary_manager import (
     ensure_obscura_binary,

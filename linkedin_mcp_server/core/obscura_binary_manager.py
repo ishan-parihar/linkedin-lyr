@@ -4,8 +4,6 @@ Obscura binary downloader and updater.
 Automatically downloads and manages the latest Obscura binary from GitHub releases.
 """
 
-import asyncio
-import hashlib
 import logging
 import os
 import platform
